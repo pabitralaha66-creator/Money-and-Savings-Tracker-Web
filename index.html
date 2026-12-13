@@ -21,8 +21,15 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (localStorage.getItem('moneywise_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-white text-[#111827] antialiased selection:bg-[#6D4AFF]/15 selection:text-[#4F2EE5]">
+  <body class="bg-white dark:bg-[#0B0F19] text-[#111827] dark:text-[#F1F5F9] antialiased selection:bg-[#6D4AFF]/15 dark:selection:bg-[#6D4AFF]/30 selection:text-[#4F2EE5] dark:selection:text-[#C4B5FD]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

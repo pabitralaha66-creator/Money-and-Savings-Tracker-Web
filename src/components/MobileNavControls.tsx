@@ -43,10 +43,11 @@ export function MobileSectionSwitcher({
 }: MobileSectionSwitcherProps) {
   return (
     <div className="md:hidden px-2.5 pt-2.5 pb-1.5">
+
       <div
         role="tablist"
         aria-label="App sections"
-        className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#F4F5FB] border border-[#E5E8F5]"
+        className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#F4F5FB] dark:bg-[#131A2A] border border-[#E5E8F5] dark:border-[#242F47]"
       >
         {SECTION_BUTTONS.map((item) => {
           const Icon = item.icon;
@@ -68,7 +69,7 @@ export function MobileSectionSwitcher({
               className={`flex items-center justify-center gap-1 px-1.5 py-2 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                 isActive
                   ? 'bg-[#6D4AFF] text-white shadow-xs'
-                  : 'bg-white/80 text-[#475569] hover:text-[#111827]'
+                  : 'bg-white/80 dark:bg-[#182135] text-[#475569] dark:text-[#CBD5E1] hover:text-[#111827] dark:hover:text-white'
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -108,7 +109,7 @@ export function MobileBottomTabBar({
   return (
     <nav
       aria-label="Mobile quick navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E7EB] pb-[env(safe-area-inset-bottom)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0F1624]/95 backdrop-blur-md border-t border-[#E5E7EB] dark:border-[#242F47] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 items-center h-14">
         {BOTTOM_TABS.map((tab) => {
@@ -123,7 +124,9 @@ export function MobileBottomTabBar({
               type="button"
               onClick={() => onSelectSection(tab.id)}
               className={`flex flex-col items-center justify-center gap-0.5 h-full min-h-[44px] transition-colors cursor-pointer ${
-                isActive ? 'text-[#6D4AFF]' : 'text-[#64748B] hover:text-[#111827]'
+                isActive
+                  ? 'text-[#6D4AFF] dark:text-[#A78BFA]'
+                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white'
               }`}
             >
               <Icon className="w-5 h-5" aria-hidden="true" />

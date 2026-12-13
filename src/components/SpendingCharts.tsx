@@ -47,28 +47,30 @@ export function SpendingCharts({
       <div className="w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 lg:px-8">
         <div className="mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <p className="text-xs font-medium text-[#6D4AFF]">Spending Analytics</p>
-            <h2 className="font-display font-bold text-2xl sm:text-[28px] text-[#111827] tracking-tight">
+            <p className="text-xs font-medium text-[#6D4AFF] dark:text-[#A78BFA]">
+              Spending Analytics
+            </p>
+            <h2 className="font-display font-bold text-2xl sm:text-[28px] text-[#111827] dark:text-[#F8FAFC] tracking-tight">
               Where Your Rupees Go
             </h2>
           </div>
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">
             Click any category to filter your saved records below.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 items-stretch">
           {/* Spending by Category Donut + Legend */}
-          <div className="md:col-span-7 rounded-2xl bg-white border border-[#EAECEF] p-4 sm:p-5 lg:p-6 flex flex-col justify-between">
+          <div className="md:col-span-7 rounded-2xl bg-white dark:bg-[#131A2A] border border-[#EAECEF] dark:border-[#242F47] p-4 sm:p-5 lg:p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2 mb-4">
-              <h3 className="font-display font-semibold text-base text-[#111827]">
+              <h3 className="font-display font-semibold text-base text-[#111827] dark:text-[#F8FAFC]">
                 Spending by Category
               </h3>
               {activeCategoryFilter !== 'All' && (
                 <button
                   type="button"
                   onClick={() => onSelectCategoryFilter('All')}
-                  className="text-xs font-medium text-[#6D4AFF] hover:underline cursor-pointer"
+                  className="text-xs font-medium text-[#6D4AFF] dark:text-[#A78BFA] hover:underline cursor-pointer"
                 >
                   Clear filter ({activeCategoryFilter})
                 </button>
@@ -77,8 +79,10 @@ export function SpendingCharts({
 
             {metrics.categoryBreakdown.length === 0 ? (
               <div className="py-12 text-center">
-                <p className="text-sm font-medium text-[#111827]">No expenses logged yet</p>
-                <p className="text-xs text-[#64748B] mt-1">
+                <p className="text-sm font-medium text-[#111827] dark:text-[#F8FAFC]">
+                  No expenses logged yet
+                </p>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
                   Record an expense (Money Out) to visualize your category breakdown.
                 </p>
               </div>
@@ -98,7 +102,7 @@ export function SpendingCharts({
                         cy="90"
                         r={radius}
                         fill="transparent"
-                        stroke="#F1F5F9"
+                        className="stroke-[#F1F5F9] dark:stroke-[#242F47]"
                         strokeWidth={strokeWidth}
                       />
                       {segments.map((seg) => {
@@ -131,16 +135,16 @@ export function SpendingCharts({
                       })}
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
-                      <span className="text-[11px] font-medium text-[#64748B] truncate max-w-[100px]">
+                      <span className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] truncate max-w-[100px]">
                         {activeCategoryObj ? activeCategoryObj.category : 'Total Spent'}
                       </span>
-                      <span className="font-mono-num text-base font-bold text-[#111827] mt-0.5">
+                      <span className="font-mono-num text-base font-bold text-[#111827] dark:text-[#F8FAFC] mt-0.5">
                         {formatINR(
                           activeCategoryObj ? activeCategoryObj.amount : metrics.totalSpent,
                         )}
                       </span>
                       {activeCategoryObj && (
-                        <span className="font-mono-num text-[11px] font-semibold text-[#6D4AFF]">
+                        <span className="font-mono-num text-[11px] font-semibold text-[#6D4AFF] dark:text-[#A78BFA]">
                           {activeCategoryObj.sharePercent}%
                         </span>
                       )}
@@ -163,8 +167,8 @@ export function SpendingCharts({
                         }
                         className={`w-full text-left rounded-xl px-3.5 py-2.5 border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#F3F0FF] border-[#6D4AFF]'
-                            : 'bg-[#FAFBFD] border-[#EEF0F6] hover:border-[#CBD5E1]'
+                            ? 'bg-[#F3F0FF] dark:bg-[#231D46] border-[#6D4AFF] dark:border-[#A78BFA]'
+                            : 'bg-[#FAFBFD] dark:bg-[#182135] border-[#EEF0F6] dark:border-[#26324B] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-sm">
@@ -174,23 +178,23 @@ export function SpendingCharts({
                               style={{backgroundColor: cat.color}}
                               aria-hidden="true"
                             />
-                            <span className="font-medium text-[#111827] truncate">
+                            <span className="font-medium text-[#111827] dark:text-[#F8FAFC] truncate">
                               {cat.category}
                             </span>
-                            <span className="text-xs text-[#64748B] whitespace-nowrap">
+                            <span className="text-xs text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
                               · {cat.count} {cat.count === 1 ? 'entry' : 'entries'}
                             </span>
                           </div>
                           <div className="flex items-center gap-2 shrink-0 font-mono-num">
-                            <span className="font-semibold text-[#111827]">
+                            <span className="font-semibold text-[#111827] dark:text-[#F8FAFC]">
                               {formatINR(cat.amount)}
                             </span>
-                            <span className="text-xs text-[#64748B] w-9 text-right">
+                            <span className="text-xs text-[#64748B] dark:text-[#94A3B8] w-9 text-right">
                               {cat.sharePercent}%
                             </span>
                           </div>
                         </div>
-                        <div className="mt-2 w-full h-1.5 rounded-full bg-[#E8ECF4] overflow-hidden">
+                        <div className="mt-2 w-full h-1.5 rounded-full bg-[#E8ECF4] dark:bg-[#242F47] overflow-hidden">
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
@@ -208,13 +212,13 @@ export function SpendingCharts({
           </div>
 
           {/* Weekly 7-Day Activity Chart */}
-          <div className="md:col-span-5 rounded-2xl bg-white border border-[#EAECEF] p-4 sm:p-5 lg:p-6 flex flex-col justify-between">
+          <div className="md:col-span-5 rounded-2xl bg-white dark:bg-[#131A2A] border border-[#EAECEF] dark:border-[#242F47] p-4 sm:p-5 lg:p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display font-semibold text-base text-[#111827]">
+                <h3 className="font-display font-semibold text-base text-[#111827] dark:text-[#F8FAFC]">
                   This Week (Last 7 Days)
                 </h3>
-                <div className="flex items-center gap-3 text-xs text-[#475569]">
+                <div className="flex items-center gap-3 text-xs text-[#475569] dark:text-[#CBD5E1]">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-sm bg-[#10B981]" aria-hidden="true" />
                     In
@@ -225,13 +229,13 @@ export function SpendingCharts({
                   </span>
                 </div>
               </div>
-              <p className="text-xs text-[#64748B] mt-1">
+              <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
                 Includes today and the 6 days before ({formatDisplayDate(metrics.thisWeekStart)} –
                 Today)
               </p>
             </div>
 
-            <div className="mt-6 h-48 flex items-end justify-between gap-2 pt-4 border-b border-[#EAECEF] pb-2">
+            <div className="mt-6 h-48 flex items-end justify-between gap-2 pt-4 border-b border-[#EAECEF] dark:border-[#242F47] pb-2">
               {metrics.weeklySeries.map((point) => {
                 const inPct = Math.round((point.received / maxWeeklyAmount) * 100);
                 const outPct = Math.round((point.spent / maxWeeklyAmount) * 100);
@@ -245,7 +249,7 @@ export function SpendingCharts({
                     className="relative flex-1 h-full flex flex-col items-center justify-end gap-1.5 group"
                   >
                     {isHovered && (
-                      <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap rounded-lg bg-[#111827] text-white text-[11px] font-mono-num px-2.5 py-1 shadow-md pointer-events-none">
+                      <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap rounded-lg bg-[#111827] dark:bg-[#F8FAFC] text-white dark:text-[#0F172A] text-[11px] font-mono-num px-2.5 py-1 shadow-md pointer-events-none">
                         In {formatINR(point.received)} · Out {formatINR(point.spent)}
                       </div>
                     )}
@@ -254,7 +258,7 @@ export function SpendingCharts({
                         className="w-2.5 sm:w-3 rounded-t-md bg-[#10B981] transition-all duration-200"
                         style={{
                           height: point.received > 0 ? `${Math.max(8, inPct)}%` : '3px',
-                          opacity: point.received > 0 ? 1 : 0.2,
+                          opacity: point.received > 0 ? 1 : 0.25,
                         }}
                         title={`Received: ${formatINR(point.received)}`}
                       />
@@ -262,7 +266,7 @@ export function SpendingCharts({
                         className="w-2.5 sm:w-3 rounded-t-md bg-[#6D4AFF] transition-all duration-200"
                         style={{
                           height: point.spent > 0 ? `${Math.max(8, outPct)}%` : '3px',
-                          opacity: point.spent > 0 ? 1 : 0.2,
+                          opacity: point.spent > 0 ? 1 : 0.25,
                         }}
                         title={`Spent: ${formatINR(point.spent)}`}
                       />
@@ -272,7 +276,7 @@ export function SpendingCharts({
               })}
             </div>
 
-            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] font-medium text-[#64748B]">
+            <div className="mt-2 flex items-center justify-between gap-2 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
               {metrics.weeklySeries.map((point) => (
                 <span key={point.date} className="flex-1 text-center truncate">
                   {point.shortLabel}
@@ -280,16 +284,16 @@ export function SpendingCharts({
               ))}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-xs text-[#475569]">
+            <div className="mt-4 pt-3 border-t border-[#F1F5F9] dark:border-[#242F47] flex items-center justify-between text-xs text-[#475569] dark:text-[#CBD5E1]">
               <span>
                 Received:{' '}
-                <strong className="font-mono-num text-[#111827]">
+                <strong className="font-mono-num text-[#111827] dark:text-[#F8FAFC]">
                   {formatINR(metrics.thisWeekReceived)}
                 </strong>
               </span>
               <span>
                 Spent:{' '}
-                <strong className="font-mono-num text-[#111827]">
+                <strong className="font-mono-num text-[#111827] dark:text-[#F8FAFC]">
                   {formatINR(metrics.thisWeekSpent)}
                 </strong>
               </span>

@@ -41,10 +41,30 @@ export default function App() {
   const [showAllTriggerVersion, setShowAllTriggerVersion] = useState(0);
   const [lastDeletedTx, setLastDeletedTx] = useState<Transaction | null>(null);
   const [mobileSection, setMobileSection] = useState<MobileSection>('overview');
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('moneywise_theme_v1') === 'dark';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     saveMoneywiseState(state);
   }, [state]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    try {
+      localStorage.setItem('moneywise_theme_v1', isDarkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [isDarkMode]);
+
+  const handleSetDarkMode = (dark: boolean) => {
+    setIsDarkMode(dark);
+  };
 
   const metrics = useMemo(() => computeDashboardMetrics(state), [state]);
   const unlockedMilestonesCount = useMemo(
@@ -210,8 +230,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111827]">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B0F19] text-[#111827] dark:text-[#F1F5F9] transition-colors">
       <Navbar
+        isDarkMode={isDarkMode}
+        onSetDarkMode={handleSetDarkMode}
         onAddEntry={handleOpenAddModal}
         onOpenProfile={handleOpenProfile}
         onRestoreOverview={handleRestoreOverview}
@@ -323,8 +345,8 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="hidden md:block border-t border-[#EAECEF] bg-[#FAFBFD] py-6">
-        <div className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
+      <footer className="hidden md:block border-t border-[#EAECEF] dark:border-[#1E293B] bg-[#FAFBFD] dark:bg-[#0F1624] py-6">
+        <div className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
           <span>Moneywise · Student Pocket Money &amp; Savings Goal Tracker</span>
           <span>Data stored locally in your browser · Fictional sample entries included</span>
         </div>
@@ -337,7 +359,7 @@ export default function App() {
 
       {/* Undo delete banner */}
       {lastDeletedTx && (
-        <div className="fixed bottom-18 md:bottom-4 right-4 z-40 rounded-xl bg-[#111827] text-white px-4 py-3 shadow-lg flex items-center gap-3 text-xs sm:text-sm">
+        <div className="fixed bottom-18 md:bottom-4 right-4 z-40 rounded-xl bg-[#111827] dark:bg-[#1E293B] dark:border dark:border-[#334155] text-white px-4 py-3 shadow-lg flex items-center gap-3 text-xs sm:text-sm">
           <span>Removed {lastDeletedTx.category} entry.</span>
           <button
             type="button"

@@ -105,20 +105,20 @@ export function AiMoneyCoach({
   return (
     <section id="ai-coach" className="pb-8 md:pb-12">
       <div className="w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-gradient-to-br from-[#F7F6FE] via-white to-[#F2F4FD] border border-[#E2E5F3] p-4 sm:p-8">
+        <div className="rounded-2xl bg-gradient-to-br from-[#F7F6FE] via-white to-[#F2F4FD] dark:from-[#161930] dark:via-[#131A2A] dark:to-[#111726] border border-[#E2E5F3] dark:border-[#242F47] p-4 sm:p-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5 text-xs font-semibold text-[#5B43D6]">
+              <div className="flex items-center gap-2.5 text-xs font-semibold text-[#5B43D6] dark:text-[#A78BFA]">
                 <Compass className="w-4 h-4" aria-hidden="true" />
                 <span>Personalized Student Mentor</span>
               </div>
-              <h2 className="mt-1.5 font-display font-bold text-2xl text-[#111827] tracking-tight">
+              <h2 className="mt-1.5 font-display font-bold text-2xl text-[#111827] dark:text-[#F8FAFC] tracking-tight">
                 AI Money Coach
               </h2>
-              <p className="mt-1.5 text-sm text-[#475569] leading-relaxed">
+              <p className="mt-1.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
                 Uses your actual recorded income, expense categories, monthly budget, no-spend
                 streak, and {goal.name} target date to suggest practical next steps.{' '}
-                <span className="font-medium text-[#111827]">
+                <span className="font-medium text-[#111827] dark:text-[#F8FAFC]">
                   Works right in your browser with no API key needed.
                 </span>
               </p>
@@ -141,7 +141,7 @@ export function AiMoneyCoach({
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Ask e.g. How can I cut snack costs?"
-                className="w-full sm:w-64 px-4 py-2.5 min-h-[44px] rounded-full bg-white border border-[#D8DCEB] text-sm text-[#111827] focus:outline-none focus:border-[#6D4AFF]"
+                className="w-full sm:w-64 px-4 py-2.5 min-h-[44px] rounded-full bg-white dark:bg-[#0F1624] border border-[#D8DCEB] dark:border-[#2D3B59] text-sm text-[#111827] dark:text-[#F8FAFC] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#6D4AFF]"
               />
               <button
                 type="submit"
@@ -155,36 +155,42 @@ export function AiMoneyCoach({
 
           {advice && (
             <div className="mt-6 space-y-5">
-              <div className="rounded-xl bg-white border border-[#E4E7F5] p-5">
+              <div className="rounded-xl bg-white dark:bg-[#182135] border border-[#E4E7F5] dark:border-[#26324B] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-[#5B43D6]">
+                  <p className="text-xs font-semibold text-[#5B43D6] dark:text-[#A78BFA]">
                     Smart Money Coach Assessment
                   </p>
-                  <span className="text-xs text-[#64748B]">
+                  <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                     Calculated from your recorded entries
                   </span>
                 </div>
-                <p className="mt-1.5 text-base font-medium text-[#111827]">{advice.headline}</p>
-                <p className="mt-2 text-sm text-[#475569]">{advice.goalForecast}</p>
+                <p className="mt-1.5 text-base font-medium text-[#111827] dark:text-[#F8FAFC]">
+                  {advice.headline}
+                </p>
+                <p className="mt-2 text-sm text-[#475569] dark:text-[#CBD5E1]">
+                  {advice.goalForecast}
+                </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {advice.practicalSteps?.map((step, index) => (
                   <div
                     key={`${step.title}-${index}`}
-                    className="rounded-xl bg-white border border-[#EAECEF] p-5 flex flex-col justify-between gap-3"
+                    className="rounded-xl bg-white dark:bg-[#182135] border border-[#EAECEF] dark:border-[#26324B] p-5 flex flex-col justify-between gap-3"
                   >
                     <div>
-                      <p className="text-xs font-semibold text-[#64748B]">
+                      <p className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8]">
                         0{index + 1}. Action Step
                       </p>
-                      <h3 className="mt-1 font-display font-semibold text-base text-[#111827]">
+                      <h3 className="mt-1 font-display font-semibold text-base text-[#111827] dark:text-[#F8FAFC]">
                         {step.title}
                       </h3>
-                      <p className="mt-2 text-sm text-[#475569] leading-relaxed">{step.detail}</p>
+                      <p className="mt-2 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+                        {step.detail}
+                      </p>
                     </div>
                     {step.impactINR && (
-                      <p className="pt-2 border-t border-[#F1F5F9] text-xs font-mono-num font-semibold text-[#16A34A]">
+                      <p className="pt-2 border-t border-[#F1F5F9] dark:border-[#26324B] text-xs font-mono-num font-semibold text-[#16A34A] dark:text-[#4ADE80]">
                         {step.impactINR}
                       </p>
                     )}
