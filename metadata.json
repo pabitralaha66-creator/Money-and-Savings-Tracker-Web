@@ -1,0 +1,6 @@
+{
+  "name": "Moneywise",
+  "description": "Student pocket money and expense tracker with category insights, dated savings goals, smart alerts, and an AI money coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

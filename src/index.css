@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Signature soft lavender-ice-blue hero grid from provided theme */
+.theme-hero-backdrop {
+  background-color: #f7f8fe;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 15% 15%, rgba(169, 185, 255, 0.34), transparent 65%),
+    radial-gradient(ellipse 65% 60% at 88% 20%, rgba(182, 159, 255, 0.28), transparent 60%),
+    linear-gradient(to right, rgba(109, 74, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 74, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+}
+
+/* Smooth fade-in respecting prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
