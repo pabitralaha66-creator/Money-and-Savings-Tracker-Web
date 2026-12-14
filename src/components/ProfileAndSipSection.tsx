@@ -143,13 +143,13 @@ export function ProfileAndSipSection({
     );
   }
 
-  // Expanded full Profile & Wealth Roadmap view when user presses Profile
+  // Expanded full Profile & Wealth Roadmap view when user opens Profile
   return (
-    <section id="profile" className="pt-4 lg:pt-6 pb-6 md:pb-8">
-      <div className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-white dark:bg-[#131A2A] border border-[#E2E5F3] dark:border-[#242F47] shadow-[0_12px_32px_-12px_rgba(109,74,255,0.12)] dark:shadow-none p-5 lg:p-7 space-y-5 lg:space-y-6">
+    <section id="profile" className="pt-3 md:pt-4 lg:pt-6 pb-6 md:pb-8">
+      <div className="w-full max-w-[1360px] mx-auto px-2.5 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-white dark:bg-[#131A2A] border border-[#E2E5F3] dark:border-[#242F47] shadow-[0_12px_32px_-12px_rgba(109,74,255,0.12)] dark:shadow-none p-4 sm:p-5 lg:p-7 space-y-5 lg:space-y-6">
           {/* Header Row */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#F1F5F9] dark:border-[#242F47]">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-[#F1F5F9] dark:border-[#242F47]">
             <div className="flex items-center gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-[#6D4AFF] text-white flex items-center justify-center shrink-0">
                 <User className="w-5 h-5" aria-hidden="true" />
@@ -158,7 +158,7 @@ export function ProfileAndSipSection({
                 <p className="text-xs font-medium text-[#6D4AFF] dark:text-[#A78BFA]">
                   Personal Profile &amp; Wealth Roadmap
                 </p>
-                <h2 className="font-display font-bold text-xl lg:text-2xl text-[#111827] dark:text-[#F8FAFC] tracking-tight">
+                <h2 className="font-display font-bold text-lg sm:text-xl lg:text-2xl text-[#111827] dark:text-[#F8FAFC] tracking-tight">
                   {profile.name}’s Profile &amp; SIP Recommendations
                 </h2>
                 <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
@@ -168,7 +168,7 @@ export function ProfileAndSipSection({
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={onOpenProfileModal}
@@ -299,8 +299,8 @@ export function ProfileAndSipSection({
                     >
                       Monthly SIP Investment (₹)
                     </label>
-                    <div className="flex items-center gap-3">
-                      <div className="relative w-32 shrink-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3">
+                      <div className="relative w-28 sm:w-32 shrink-0">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#64748B] dark:text-[#94A3B8]">
                           ₹
                         </span>

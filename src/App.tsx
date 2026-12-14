@@ -8,11 +8,14 @@ import {MilestonesSection} from './components/MilestonesSection';
 import {
   MobileBottomTabBar,
   type MobileSection,
-  MobileSectionSwitcher,
 } from './components/MobileNavControls';
 import {Navbar} from './components/Navbar';
 import {ProfileAndSipSection} from './components/ProfileAndSipSection';
 import {ProfileModal} from './components/ProfileModal';
+import {
+  type AlertsPopupTrigger,
+  SmartAlertsModal,
+} from './components/SmartAlertsModal';
 import {SpendingCharts} from './components/SpendingCharts';
 import {TransactionHistory} from './components/TransactionHistory';
 import {TransactionModal} from './components/TransactionModal';
@@ -37,6 +40,8 @@ export default function App() {
   const [goalModalOpen, setGoalModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [profileExpanded, setProfileExpanded] = useState(false);
+  const [alertsPopupOpen, setAlertsPopupOpen] = useState(true);
+  const [alertsTrigger, setAlertsTrigger] = useState<AlertsPopupTrigger>({kind: 'welcome'});
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [showAllTriggerVersion, setShowAllTriggerVersion] = useState(0);
   const [lastDeletedTx, setLastDeletedTx] = useState<Transaction | null>(null);
@@ -67,13 +72,14 @@ export default function App() {
   };
 
   const metrics = useMemo(() => computeDashboardMetrics(state), [state]);
-  const unlockedMilestonesCount = useMemo(
-    () => metrics.milestones.filter((m) => m.unlocked).length,
-    [metrics.milestones],
-  );
 
   const handleSelectMobileSection = (section: MobileSection) => {
     setMobileSection(section);
+    if (section === 'profile') {
+      setProfileExpanded(true);
+    } else if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setProfileExpanded(false);
+    }
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       window.scrollTo({top: 0, behavior: 'smooth'});
     }
@@ -86,6 +92,21 @@ export default function App() {
 
   const handleRestoreOverview = () => {
     setProfileExpanded(false);
+    if (mobileSection === 'profile') {
+      setMobileSection('overview');
+    }
+  };
+
+  const handleToggleProfileExpand = (expanded: boolean) => {
+    setProfileExpanded(expanded);
+    if (!expanded && mobileSection === 'profile') {
+      setMobileSection('overview');
+    }
+  };
+
+  const handleOpenAlertsManual = () => {
+    setAlertsTrigger({kind: 'manual'});
+    setAlertsPopupOpen(true);
   };
 
   const handleOpenAddModal = () => {
@@ -143,6 +164,16 @@ export default function App() {
         transactions: [newTx, ...prev.transactions],
       };
     });
+
+    // Show automatic Smart Alerts pop-up whenever Money In or Money Out is filled
+    setAlertsTrigger({
+      kind: 'transaction',
+      txType: data.type,
+      amount: data.amount,
+      category: data.category,
+      isEdit: Boolean(data.id),
+    });
+    setAlertsPopupOpen(true);
   };
 
   const handleDeleteTransaction = (id: string) => {
@@ -239,20 +270,13 @@ export default function App() {
         onRestoreOverview={handleRestoreOverview}
       />
 
-      <MobileSectionSwitcher
-        activeSection={mobileSection}
-        onSelectSection={handleSelectMobileSection}
-        totalRecords={state.transactions.length}
-        unlockedMilestones={unlockedMilestonesCount}
-      />
-
       <main className="flex-1 pb-20 md:pb-0">
-        {/* Compact bar at top on Computer & Tablet ONLY; expands cleanly when user presses Profile */}
-        <div className="hidden md:block">
+        {/* Profile & SIP Wealth Roadmap: compact top bar on desktop/tablet; opens on mobile via bottom Profile button */}
+        <div className={mobileSection === 'profile' ? 'block' : 'hidden md:block'}>
           <ProfileAndSipSection
             profile={state.profile}
-            isExpanded={profileExpanded}
-            onToggleExpand={setProfileExpanded}
+            isExpanded={profileExpanded || mobileSection === 'profile'}
+            onToggleExpand={handleToggleProfileExpand}
             onUpdateProfile={handleUpdateProfile}
             onOpenProfileModal={() => setProfileModalOpen(true)}
           />
@@ -267,7 +291,7 @@ export default function App() {
             onAddEntry={handleOpenAddModal}
             onEditGoal={() => setGoalModalOpen(true)}
             onShowAllHistory={handleShowAllHistory}
-            onMobileJump={handleSelectMobileSection}
+            onOpenAlerts={handleOpenAlertsManual}
           />
 
           <KpiAndBudgetStrip
@@ -290,7 +314,7 @@ export default function App() {
           />
         </div>
 
-        {/* Section 3: Goal & Smart Alerts */}
+        {/* Section 3: Dated Savings Goal (Smart Alerts now appear in pop-up style) */}
         <div
           className={
             mobileSection === 'goal' ? 'block pt-2 md:pt-0' : 'hidden md:block'
@@ -300,13 +324,14 @@ export default function App() {
             goal={state.goal}
             metrics={metrics}
             onEditGoal={() => setGoalModalOpen(true)}
+            onOpenAlerts={handleOpenAlertsManual}
           />
         </div>
 
-        {/* Section 4: Savings Milestones & Badges */}
+        {/* Section 4: Savings Milestones & Badges (shown with Goal on mobile, and inline on desktop) */}
         <div
           className={
-            mobileSection === 'milestones' ? 'block pt-2 md:pt-0' : 'hidden md:block'
+            mobileSection === 'goal' ? 'block' : 'hidden md:block'
           }
         >
           <MilestonesSection milestones={metrics.milestones} />
@@ -378,6 +403,15 @@ export default function App() {
           </button>
         </div>
       )}
+
+      <SmartAlertsModal
+        isOpen={alertsPopupOpen}
+        trigger={alertsTrigger}
+        metrics={metrics}
+        goal={state.goal}
+        onClose={() => setAlertsPopupOpen(false)}
+        onEditGoal={() => setGoalModalOpen(true)}
+      />
 
       <TransactionModal
         isOpen={txModalOpen}

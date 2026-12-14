@@ -1,7 +1,5 @@
 import {
   ArrowRight,
-  Award,
-  Compass,
   History,
   Plus,
   Target,
@@ -10,7 +8,6 @@ import {
 } from 'lucide-react';
 import {type SavingsGoal} from '../types/moneywise';
 import {type DashboardMetrics, formatDisplayDate, formatINR} from '../utils/finance';
-import {type MobileSection} from './MobileNavControls';
 
 interface HeroOverviewProps {
   metrics: DashboardMetrics;
@@ -19,7 +16,7 @@ interface HeroOverviewProps {
   onAddEntry: () => void;
   onEditGoal: () => void;
   onShowAllHistory: () => void;
-  onMobileJump: (section: MobileSection) => void;
+  onOpenAlerts: () => void;
 }
 
 export function HeroOverview({
@@ -29,7 +26,7 @@ export function HeroOverview({
   onAddEntry,
   onEditGoal,
   onShowAllHistory,
-  onMobileJump,
+  onOpenAlerts,
 }: HeroOverviewProps) {
   const primaryAlert = metrics.smartAlerts[0];
 
@@ -79,34 +76,6 @@ export function HeroOverview({
                   >
                     <History className="w-4 h-4" aria-hidden="true" />
                     <span>Show All Saved Records ({totalEntries})</span>
-                  </button>
-                </div>
-
-                {/* Mobile quick-jump buttons to open other sections in 1 tap without scrolling */}
-                <div className="mt-3 md:hidden grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onMobileJump('charts')}
-                    className="inline-flex items-center justify-center gap-1.5 px-2 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#182135] border border-[#E2E5F3] dark:border-[#2D3B59] text-xs font-semibold text-[#111827] dark:text-[#F1F5F9] cursor-pointer"
-                  >
-                    <TrendingUp className="w-3.5 h-3.5 text-[#6D4AFF] dark:text-[#A78BFA]" aria-hidden="true" />
-                    <span>Charts</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onMobileJump('milestones')}
-                    className="inline-flex items-center justify-center gap-1.5 px-2 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#182135] border border-[#E2E5F3] dark:border-[#2D3B59] text-xs font-semibold text-[#111827] dark:text-[#F1F5F9] cursor-pointer"
-                  >
-                    <Award className="w-3.5 h-3.5 text-[#6D4AFF] dark:text-[#A78BFA]" aria-hidden="true" />
-                    <span>Milestones</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onMobileJump('coach')}
-                    className="inline-flex items-center justify-center gap-1.5 px-2 py-2.5 min-h-[44px] rounded-xl bg-white dark:bg-[#182135] border border-[#E2E5F3] dark:border-[#2D3B59] text-xs font-semibold text-[#111827] dark:text-[#F1F5F9] cursor-pointer"
-                  >
-                    <Compass className="w-3.5 h-3.5 text-[#6D4AFF] dark:text-[#A78BFA]" aria-hidden="true" />
-                    <span>AI Coach</span>
                   </button>
                 </div>
               </div>
@@ -188,17 +157,11 @@ export function HeroOverview({
                   </div>
                 </div>
 
-                {/* Top live alert preview */}
+                {/* Top live alert preview (opens Smart Alerts pop-up) */}
                 {primaryAlert && (
                   <button
                     type="button"
-                    onClick={() => {
-                      if (window.innerWidth < 768) {
-                        onMobileJump('goal');
-                      } else {
-                        document.getElementById('goal-alerts')?.scrollIntoView({behavior: 'smooth'});
-                      }
-                    }}
+                    onClick={onOpenAlerts}
                     className="w-full text-left group flex items-center justify-between gap-3 rounded-xl bg-[#F6F7FC] dark:bg-[#182135] hover:bg-[#EFF1FB] dark:hover:bg-[#1F2B44] border border-[#E7EAF6] dark:border-[#26324B] px-4 py-3 transition-colors cursor-pointer"
                   >
                     <div className="min-w-0">
